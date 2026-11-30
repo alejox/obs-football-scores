@@ -4,6 +4,7 @@
 
 #include "core/match_details.hpp"
 
+#include <cstdint>
 #include <vector>
 
 namespace fscore {
@@ -44,6 +45,14 @@ struct TrackedPlay {
 std::vector<TrackedPlay> tracked_plays(const std::vector<Play> &plays, size_t recent = 6);
 
 bool is_shot(PlayKind kind);
+
+// Whether any play has a place on the pitch. Some competitions come with key events
+// only (goals, cards, changes) and never a position.
+bool has_positioned_plays(const std::vector<Play> &plays);
+
+// The match has been on long enough that a competition with play-by-play would have
+// placed plays by now: finished, or more than `minutes` after kick-off.
+bool play_by_play_expected(bool finished, bool in_progress, int64_t start_utc, int64_t now, int minutes = 15);
 
 // The ball's route for the tracker: where the last `count` positioned plays happened,
 // oldest first. It joins plays, it is not the ball's real path between them.

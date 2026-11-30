@@ -437,6 +437,11 @@ render::PanelView build_view(PanelSource &self)
 	switch (self.content) {
 	case PanelContent::LivePitch:
 		render::fill_live_pitch(view, d, l);
+		// Key events only, never a position: say so instead of waiting for plays.
+		if (!has_positioned_plays(d.plays) &&
+		    play_by_play_expected(match->state == MatchState::Finished, match->in_progress(), match->start_utc,
+					  now_seconds()))
+			view.no_plays = text("Panel.NoPlayByPlay");
 		// A replay always shows the ball, the setting is for the live match.
 		if (!self.ball && !replay) {
 			view.ball_route.clear();

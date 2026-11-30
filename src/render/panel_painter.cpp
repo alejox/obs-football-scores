@@ -683,10 +683,17 @@ void paint_live_pitch(QPainter &p, const PanelView &v)
 	} else if (latest) {
 		draw_latest(p, pitch, *latest, v, team_tone(latest->home ? v.home.color : v.away.color));
 	} else if (!v.no_plays.isEmpty()) {
-		const QRectF r(area.center().x() - 260, area.center().y() - 28, 520, 56);
-		p.fillPath(rounded(r, 28), QColor(0, 0, 0, 130));
 		p.setFont(font(20, QFont::DemiBold));
-		text(p, r, v.no_plays, Qt::AlignCenter, Qt::white);
+		// Wide enough for the text, on two lines when it is longer than the pitch allows.
+		const qreal max_w = area.width() - 160;
+		const qreal tw = QFontMetricsF(p.font()).horizontalAdvance(v.no_plays);
+		const bool two_lines = tw + 64 > max_w;
+		const qreal w = two_lines ? max_w : std::max<qreal>(520, tw + 64);
+		const qreal h = two_lines ? 84 : 56;
+		const QRectF r(area.center().x() - w / 2, area.center().y() - h / 2, w, h);
+		p.fillPath(rounded(r, 28), QColor(0, 0, 0, 150));
+		p.setPen(Qt::white);
+		p.drawText(r.adjusted(32, 0, -32, 0), Qt::AlignCenter | Qt::TextWordWrap, v.no_plays);
 	}
 	stat_strip(p, QRectF(0, 612, kW, 70), v.strip);
 	if (v.replay)

@@ -2,6 +2,7 @@
 
 #include "core/league_catalog.hpp"
 #include "core/narration.hpp"
+#include "core/pitch.hpp"
 #include "core/replay.hpp"
 #include "feed/details_feed.hpp"
 #include "feed/match_feed.hpp"
@@ -765,7 +766,13 @@ void ReplayDock::rebuild_list()
 	const bool es = spanish();
 	const std::vector<int> sequences = replay_list(d->plays, filter_);
 	if (sequences.empty()) {
-		auto *item = new QListWidgetItem(text(match.started() ? "Replay.NoPlays" : "Panel.NotStarted"), list_);
+		const bool uncovered = !has_positioned_plays(d->plays) &&
+				       play_by_play_expected(match.state == MatchState::Finished, match.in_progress(),
+							     match.start_utc, now_seconds());
+		auto *item = new QListWidgetItem(text(!match.started() ? "Panel.NotStarted"
+						      : uncovered       ? "Replay.NoPlayByPlay"
+									: "Replay.NoPlays"),
+						 list_);
 		item->setFlags(Qt::NoItemFlags);
 		return;
 	}

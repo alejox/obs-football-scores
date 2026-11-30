@@ -3,6 +3,18 @@
 Each `## <version>` section becomes the description of that release, and the plugin's updater shows
 its items before installing (the Spanish ones when OBS is in Spanish, the English ones otherwise).
 
+## 0.4.1
+
+### Español
+
+- En las competiciones de las que el proveedor de datos solo publica estadísticas y eventos clave (por ejemplo, algunos torneos juveniles), la Cancha en vivo ya no se queda esperando jugadas: avisa que esa competición no tiene jugada a jugada y muestra las estadísticas. El dock de repeticiones avisa lo mismo.
+- En esas competiciones, los goles, penales, tarjetas y cambios ahora salen en español en el dock y en el relato (antes: «Yellow Card at 43'»).
+
+### English
+
+- In competitions where the data provider only publishes stats and key events (some youth tournaments, for example), the Live pitch no longer keeps waiting for plays: it says that competition has no play-by-play and shows the stats. The replay dock says the same.
+- In those competitions, goals, penalties, cards and changes are now told in Spanish in the dock and the commentary when OBS is in Spanish.
+
 ## 0.4.0
 
 ### Español

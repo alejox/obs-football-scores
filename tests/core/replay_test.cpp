@@ -1,3 +1,4 @@
+#include "core/pitch.hpp"
 #include "core/replay.hpp"
 
 #include "test_harness.hpp"
@@ -142,4 +143,17 @@ TEST_CASE(the_channel_bumps_the_revision_on_every_press)
 	CHECK(!c.badge);
 	channel.show("m1", -1);
 	CHECK(!channel.get().replaying("m1"));
+}
+
+TEST_CASE(a_competition_without_play_by_play_is_spotted)
+{
+	std::vector<Play> key_events = {play(10, PlayKind::Goal), play(20, PlayKind::Substitution)};
+	CHECK(!has_positioned_plays(key_events));
+	key_events[0].has_position = true;
+	CHECK(has_positioned_plays(key_events));
+	const int64_t kickoff = 1000000;
+	CHECK(!play_by_play_expected(false, true, kickoff, kickoff + 5 * 60)); // too early to tell
+	CHECK(play_by_play_expected(false, true, kickoff, kickoff + 20 * 60));
+	CHECK(play_by_play_expected(true, false, kickoff, kickoff));
+	CHECK(!play_by_play_expected(false, false, kickoff, kickoff + 3600)); // not started
 }

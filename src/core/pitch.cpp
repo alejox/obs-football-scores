@@ -302,4 +302,20 @@ std::vector<double> momentum_series(const std::vector<Play> &plays, int minutes)
 	return series;
 }
 
+bool has_positioned_plays(const std::vector<Play> &plays)
+{
+	for (const Play &play : plays) {
+		if (play.has_position)
+			return true;
+	}
+	return false;
+}
+
+bool play_by_play_expected(bool finished, bool in_progress, int64_t start_utc, int64_t now, int minutes)
+{
+	if (finished)
+		return true;
+	return in_progress && now - start_utc > int64_t(minutes) * 60;
+}
+
 } // namespace fscore

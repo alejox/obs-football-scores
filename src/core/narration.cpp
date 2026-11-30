@@ -91,6 +91,16 @@ std::string replace_phrases(std::string text)
 const std::vector<Rule> &sentence_rules()
 {
 	static const std::vector<Rule> rules = {
+		// Key events, the short form of competitions without play-by-play:
+		// "Name (Team) Yellow Card at 43'".
+		{re(R"(^(.+) Own Goal at [0-9'+]+\.$)"), "¡Gol en propia puerta de $1!"},
+		{re(R"(^(.+) Penalty - Scored at [0-9'+]+\.$)"), "¡Gol de penal de $1!"},
+		{re(R"(^(.+) Penalty - Saved at [0-9'+]+\.$)"), "¡Penal atajado! Lo patea $1."},
+		{re(R"(^(.+) Penalty - Missed at [0-9'+]+\.$)"), "¡$1 falla el penal!"},
+		{re(R"(^(.+) Goal(?: - [^()]+)? at [0-9'+]+\.$)"), "¡Gol de $1!"},
+		{re(R"(^(.+) Yellow Card at [0-9'+]+\.$)"), "Tarjeta amarilla para $1."},
+		{re(R"(^(.+) (?:Red Card|Second Yellow Card) at [0-9'+]+\.$)"), "¡Tarjeta roja para $1!"},
+		{re(R"(^(.+) Substitution at [0-9'+]+\.$)"), "Cambio: $1."},
 		{re(R"(^Foul by (.+)\.$)"), "Falta de $1."},
 		{re(R"(^(.+) wins a free kick in the defensive half\.$)"), "$1 recibe una falta en su campo."},
 		{re(R"(^(.+) wins a free kick in the attacking half\.$)"), "$1 recibe una falta en campo rival."},

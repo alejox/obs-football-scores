@@ -79,3 +79,17 @@ TEST_CASE(a_penalty_goal)
 	CHECK(out.find("punto penal") != std::string::npos);
 	CHECK(out.find("Alejandro Grimaldo") != std::string::npos);
 }
+
+TEST_CASE(key_events_without_play_by_play)
+{
+	CHECK_EQ(es("Diego Pelembe (Mozambique U17) Yellow Card at 43'"),
+		 std::string("Tarjeta amarilla para Diego Pelembe (Mozambique U17)."));
+	CHECK_EQ(es("Davide Rigo (Italy U17) Goal at 22'"), std::string("¡Gol de Davide Rigo (Italy U17)!"));
+	CHECK_EQ(es("Johel Farías Fernández (Uruguay U17) Yellow Card at 45'+1'"),
+		 std::string("Tarjeta amarilla para Johel Farías Fernández (Uruguay U17)."));
+	CHECK_EQ(es("Pablo Barreiro (Uruguay U17) Penalty - Scored at 67'"),
+		 std::string("¡Gol de penal de Pablo Barreiro (Uruguay U17)!"));
+	CHECK_EQ(es("Thomas Corigliano (Italy U17) Penalty - Missed at 50'"),
+		 std::string("¡Thomas Corigliano (Italy U17) falla el penal!"));
+	CHECK_EQ(es("Karlo Zirdum (Croatia U17) Substitution at 68'"), std::string("Cambio: Karlo Zirdum (Croatia U17)."));
+}
